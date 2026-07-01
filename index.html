@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetPulse//OS — Network Command Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">◆</span>
+      <span class="logo-text">NetPulse<span class="logo-slash">//</span>OS</span>
+    </a>
+
+    <button class="burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a href="#metrics" class="nav-link">Dashboard</a></li>
+        <li><a href="#live-stream" class="nav-link">Live Stream</a></li>
+        <li><a href="#task-form" class="nav-link">Tasks</a></li>
+        <li><a href="#reference-cards" class="nav-link">Modules</a></li>
+        <li><a href="#site-footer" class="nav-link">Support</a></li>
+      </ul>
+      <button class="btn-primary nav-cta">+ New Scan</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- SECTION 1: METRICS -->
+  <section class="metrics-section" id="metrics" aria-labelledby="metrics-heading">
+    <div class="section-inner">
+      <h1 id="metrics-heading" class="section-title">Network Overview</h1>
+      <p class="section-subtitle">Real-time status across all monitored infrastructure nodes.</p>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">System Status</span>
+            <span class="status-dot status-dot--online" aria-hidden="true"></span>
+          </div>
+          <p class="metric-value">Operational</p>
+          <p class="metric-sub">All core services running</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Active Nodes</span>
+            <span class="metric-icon" aria-hidden="true">⬡</span>
+          </div>
+          <p class="metric-value">1,024 <span class="metric-delta">+12</span></p>
+          <p class="metric-sub">Across 6 global regions</p>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Gateway IP</span>
+            <span class="metric-icon" aria-hidden="true">⌁</span>
+          </div>
+          <p class="metric-value metric-value--mono">10.244.18.2</p>
+          <p class="metric-sub">Primary edge gateway</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LIVE STREAM -->
+  <section class="stream-section" id="live-stream" aria-labelledby="stream-heading">
+    <div class="section-inner">
+      <div class="stream-header">
+        <div>
+          <h2 id="stream-heading" class="section-title">System Event Logs</h2>
+          <p class="section-subtitle">Live feed pulled from remote monitoring endpoint.</p>
+        </div>
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+      </div>
+
+      <div id="api-container" class="api-container" aria-live="polite">
+        <p class="api-loading">Establishing connection to event stream…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ADMIN TASK FORM -->
+  <section class="task-section" id="task-form" aria-labelledby="task-heading">
+    <div class="section-inner">
+      <h2 id="task-heading" class="section-title">Admin Task Queue</h2>
+      <p class="section-subtitle">Assign and track operational tasks. Saved locally to this device.</p>
+
+      <div class="task-panel">
+        <form id="taskForm" class="task-form">
+          <label for="taskInput" class="sr-only">New task description</label>
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="e.g. Rotate SSL certificates on EU-Central-2"
+            autocomplete="off"
+            required
+          >
+          <button type="submit" class="btn-primary task-submit">+ Add Task</button>
+        </form>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+        <p id="taskEmptyState" class="task-empty">No tasks queued yet. Add one above.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: REFERENCE CARDS -->
+  <section class="reference-section" id="reference-cards" aria-labelledby="reference-heading">
+    <div class="section-inner">
+      <h2 id="reference-heading" class="section-title">Core Modules</h2>
+      <p class="section-subtitle">Quick reference to the primary subsystems available in this environment.</p>
+
+      <div class="reference-grid">
+        <article class="reference-card">
+          <div class="reference-icon">◧</div>
+          <h3 class="reference-title">Traffic Analysis</h3>
+          <p class="reference-desc">Inspect bandwidth flow, packet loss, and route latency across every active node in real time.</p>
+        </article>
+
+        <article class="reference-card">
+          <div class="reference-icon">◨</div>
+          <h3 class="reference-title">Security Shield</h3>
+          <p class="reference-desc">Automated intrusion detection with DDoS mitigation and anomaly-based alerting.</p>
+        </article>
+
+        <article class="reference-card">
+          <div class="reference-icon">◩</div>
+          <h3 class="reference-title">Node Deployment</h3>
+          <p class="reference-desc">Spin up, configure, and retire edge nodes with a single scripted deployment pipeline.</p>
+        </article>
+
+        <article class="reference-card">
+          <div class="reference-icon">◪</div>
+          <h3 class="reference-title">Alert Routing</h3>
+          <p class="reference-desc">Route critical incidents to the right on-call engineer based on severity and region.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: STATUS / CTA BANNER -->
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <div class="section-inner cta-inner">
+      <div>
+        <h2 id="cta-heading" class="section-title">Ready to scale your infrastructure?</h2>
+        <p class="section-subtitle">Deploy a new monitoring node in under sixty seconds.</p>
+      </div>
+      <button class="btn-primary btn-large">Deploy New Node</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- SECTION 6: FOOTER -->
+<footer class="site-footer" id="site-footer">
+  <div class="section-inner footer-inner">
+    <div class="footer-brand">
+      <a href="#top" class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">NetPulse<span class="logo-slash">//</span>OS</span>
+      </a>
+      <p class="footer-tagline">Enterprise-grade network monitoring, built for operators who don't sleep.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <h4 class="footer-heading">Product</h4>
+      <ul class="footer-list">
+        <li><a href="#metrics">Dashboard</a></li>
+        <li><a href="#live-stream">Live Stream</a></li>
+        <li><a href="#reference-cards">Modules</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-nav" aria-label="Support navigation">
+      <h4 class="footer-heading">Support</h4>
+      <ul class="footer-list">
+        <li><a href="#top">Documentation</a></li>
+        <li><a href="#top">Status Page</a></li>
+        <li><a href="#top">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="section-inner footer-bottom">
+    <p class="footer-copy">© 2026 NetPulse//OS. All systems monitored.</p>
+  </div>
+
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top">↑</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
